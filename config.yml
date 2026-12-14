@@ -11,7 +11,7 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/fill-decorating-services
+  repo: filldecoratingservices-bit/fill-decorating-services
   branch: main
 
 site_url: https://filldecorating.co.uk
