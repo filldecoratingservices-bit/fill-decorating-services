@@ -1,0 +1,74 @@
+{
+  "heading": "Professional Decorating Services",
+  "subtitle": "Thoughtful preparation, trade-grade materials, and a tidy finish from start to finish",
+  "bannerImage": "/images/banner-services.jpg",
+  "items": [
+    {
+      "id": "professional-service",
+      "title": "Professional Service",
+      "image": "/images/services/professional-service.jpg",
+      "imageAlt": "Fill Decorating Services printed business card and clear written invoice",
+      "paragraphs": [
+        "From initial contact to your final bill, I offer a professional service with transparent, clear communication at all times.",
+        "My aim is to provide a top quality service and to decorate your rooms with the same care and attention I give to projects in my own home."
+      ]
+    },
+    {
+      "id": "colour-consultation",
+      "title": "Colour Consultation",
+      "image": "/images/services/colour-consultation.jpg",
+      "imageAlt": "Fanned designer paint colour swatch cards for room colour selection",
+      "paragraphs": [
+        "I can work with you to select and test a palette of colours to suit your space and vision. Providing expert guidance on combinations and complementary colours to help you create a space you will appreciate and enjoy every day."
+      ]
+    },
+    {
+      "id": "dustless-sanding",
+      "title": "Dustless Sanding",
+      "image": "/images/services/dustless-sanding.jpg",
+      "imageAlt": "Phil using a Mirka dustless wall sander with dust extraction hose on a staircase wall",
+      "paragraphs": [
+        "Any professional decorating project starts with appropriate preparation. Unfortunately that means sanding surfaces, which can create mess — unpleasant dusty mess!",
+        "I use a variety of top quality tools to minimise the release of harmful dust and to help ensure that your home stays as clean and tidy as when the work began."
+      ]
+    },
+    {
+      "id": "high-quality-materials",
+      "title": "High Quality Materials",
+      "image": "/images/services/high-quality-materials.jpg",
+      "imageAlt": "Trade primers and paints including Zinsser Gardz, Zinsser Bulls Eye 1-2-3, Albany, and Johnstones",
+      "paragraphs": [
+        "High quality doesn't always mean the most expensive. It means choosing products appropriate to the project; using materials which are tried and tested and which I'm confident will produce a flawless finish."
+      ]
+    },
+    {
+      "id": "achieving-your-vision",
+      "title": "Achieving Your Vision",
+      "image": "/images/services/achieving-your-vision.jpg",
+      "imageAlt": "Interior design mood board with brushed paint samples, fabric, and wallpaper swatches",
+      "paragraphs": [
+        "If you have specific ideas about the space you're trying to create in your home then I will work hard to make your vision a reality.",
+        "Through clear communication and understanding your goals and budget we can create a clear plan of how to make it happen."
+      ]
+    },
+    {
+      "id": "start-to-finish",
+      "title": "Start to Finish",
+      "image": "/images/services/start-to-finish.jpg",
+      "imageAlt": "Freshly decorated bedroom with crisp white walls and a deep navy blue feature wall",
+      "paragraphs": [
+        "Wherever you are with your project I'm happy to get involved and get things finished...",
+        "So if you have a blank room and few ideas OR if you just need to apply some finishing touches, get in touch to discuss how I can help."
+      ]
+    },
+    {
+      "id": "paint-spraying",
+      "title": "Paint Spraying",
+      "image": "/images/services/paint-spraying.jpg",
+      "imageAlt": "Built-in alcove cabinetry and fireplace smoothly spray-painted in deep slate blue",
+      "paragraphs": [
+        "I have experience using a range of techniques and equipment including paint spraying. Any quote I provide includes consideration of the appropriate materials and methods of application."
+      ]
+    }
+  ]
+}

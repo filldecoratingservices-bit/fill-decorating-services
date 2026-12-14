@@ -1,0 +1,113 @@
+{
+  "heading": "Previous Projects",
+  "subtitle": "A selection of previous work completed across Leicestershire",
+  "bannerImage": "/images/banner-projects.jpg",
+  "items": [
+    {
+      "title": "Sprayed Slate-Blue Alcove & Fireplace",
+      "category": "Paint Spraying",
+      "featured": true,
+      "image": "/images/projects/01-alcove-fireplace-after.jpg",
+      "description": "Living room built-in alcove shelving, fitted cupboards, and fireplace surround finished in deep slate blue."
+    },
+    {
+      "title": "Alcove & Fireplace Before Transformation",
+      "category": "Before & After",
+      "image": "/images/projects/02-alcove-fireplace-before.jpg",
+      "description": "Original unpainted timber shelving and white mantel prior to preparation and spray finishing."
+    },
+    {
+      "title": "Built-In Alcove Bookcase Finish",
+      "category": "Paint Spraying",
+      "image": "/images/projects/03-alcove-shelving-detail.jpg",
+      "description": "Close-up of smooth, uniform paint finish on alcove shelving with crisp cutting-in against neutral walls."
+    },
+    {
+      "title": "Ornate Fireplace Woodwork Detail",
+      "category": "Woodwork & Stairs",
+      "image": "/images/projects/04-fireplace-woodwork-detail.jpg",
+      "description": "Carved timber fireplace surround cleanly edged in deep slate blue against vintage patterned tiles."
+    },
+    {
+      "title": "Entrance Hallway & Front Door Transformation",
+      "category": "Before & After",
+      "featured": true,
+      "image": "/images/projects/05-hallway-door-before-after.jpg",
+      "description": "Dated dark brown woodwork transformed into crisp white trim, soft sage door, and bright neutral walls."
+    },
+    {
+      "title": "Downstairs Cloakroom Botanical Wallpaper",
+      "category": "Before & After",
+      "image": "/images/projects/06-cloakroom-wallpaper-before-after.jpg",
+      "description": "Cloakroom refreshed with dramatic dark botanical feature wallpaper and freshly painted trim."
+    },
+    {
+      "title": "Hallway Doorway & Corridor Refresh",
+      "category": "Before & After",
+      "image": "/images/projects/07-corridor-renovation-before-after.jpg",
+      "description": "Raw plaster and bare woodwork converted into a sharp modern dark-accent corridor."
+    },
+    {
+      "title": "Patterned Wallpaper & Painted Hallway Doors",
+      "category": "Wallpapering",
+      "image": "/images/projects/08-hallway-patterned-wallpaper.jpg",
+      "description": "Finished hallway featuring dark patterned wallpaper, pale sage front door, and charcoal internal door."
+    },
+    {
+      "title": "Home Gym Matte Black Accent Wall",
+      "category": "Interior Painting",
+      "image": "/images/projects/09-home-gym-matte-black.jpg",
+      "description": "Rich matte black painted feature wall paired neatly with vertical oak slat panelling."
+    },
+    {
+      "title": "Muted Sage Green Bedroom",
+      "category": "Interior Painting",
+      "image": "/images/projects/10-sage-green-bedroom.jpg",
+      "description": "Calm, earthy sage green bedroom decoration with crisp white ceilings, window reveals, and skirting."
+    },
+    {
+      "title": "Charcoal Painted Banister & Spindles",
+      "category": "Woodwork & Stairs",
+      "featured": true,
+      "image": "/images/projects/11-charcoal-staircase-spindles.jpg",
+      "description": "Staircase newel post, handrail, and spindles finished in smooth dark charcoal contrasting bright white woodwork."
+    },
+    {
+      "title": "Under-Stair Built-In Cupboards",
+      "category": "Woodwork & Stairs",
+      "image": "/images/projects/12-understair-cupboards.jpg",
+      "description": "Crisp white painted under-stair fitted cabinetry paired with charcoal painted balustrade."
+    },
+    {
+      "title": "Bright Entrance Hallway & Staircase",
+      "category": "Interior Painting",
+      "image": "/images/projects/13-bright-entrance-hallway.jpg",
+      "description": "Full entrance hall decoration with fresh white walls, under-stair storage, and dark painted staircase."
+    },
+    {
+      "title": "Landing Six-Panel Doors & Woodwork",
+      "category": "Woodwork & Stairs",
+      "image": "/images/projects/14-charcoal-landing-doors.jpg",
+      "description": "Three matching six-panel landing doors and staircase woodwork finished in deep charcoal grey."
+    },
+    {
+      "title": "Forest Green Feature Wall & Reading Corner",
+      "category": "Interior Painting",
+      "featured": true,
+      "image": "/images/projects/15-forest-green-feature-wall.jpg",
+      "description": "Deep forest green feature wall balanced with warm greige walls and crisp white coving."
+    },
+    {
+      "title": "Warm Ochre Colour-Drenched Garden Room",
+      "category": "Interior Painting",
+      "image": "/images/projects/16-ochre-garden-room.jpg",
+      "description": "Sunlit garden room colour-drenched across walls and ceiling in rich golden ochre."
+    },
+    {
+      "title": "Deep Slate-Blue Living Room",
+      "category": "Interior Painting",
+      "image": "/images/projects/17-slate-blue-living-room.jpg",
+      "description": "Living room decorated in deep slate blue with razor-sharp white ceiling drop and picture rail lines."
+    }
+  ]
+}

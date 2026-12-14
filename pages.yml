@@ -1,0 +1,85 @@
+# Pages CMS configuration (optional alternative login at https://app.pagescms.org)
+# Lets you log in via browser and manage photos & text with zero OAuth setup.
+
+media:
+  - name: projects
+    label: Project Photos
+    input: images/projects
+    output: /images/projects
+    categories: [image]
+  - name: services
+    label: Service Photos
+    input: images/services
+    output: /images/services
+    categories: [image]
+  - name: general
+    label: General Site Photos
+    input: images
+    output: /images
+    categories: [image]
+
+content:
+  - name: projects
+    label: Projects Photo Gallery
+    type: file
+    path: data/projects.json
+    fields:
+      - { name: heading, label: Page Heading, type: string }
+      - { name: subtitle, label: Page Subtitle, type: string }
+      - { name: bannerImage, label: Header Banner Image, type: image, options: { media: general } }
+      - name: items
+        label: Project Photos
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Project Title, type: string, required: true }
+          - name: category
+            label: Category
+            type: select
+            options:
+              values:
+                - Interior Painting
+                - Paint Spraying
+                - Woodwork & Stairs
+                - Wallpapering
+                - Before & After
+          - { name: image, label: Photo, type: image, options: { media: projects }, required: true }
+          - { name: featured, label: Feature on Homepage, type: boolean }
+          - { name: description, label: Short Description, type: text }
+
+  - name: reviews
+    label: Google Reviews
+    type: file
+    path: data/reviews.json
+    fields:
+      - { name: rating, label: Average Rating, type: string }
+      - { name: totalCount, label: Total Reviews Count, type: number }
+      - { name: googleReviewsUrl, label: Google Business Profile Link, type: string }
+      - name: items
+        label: Reviews
+        type: object
+        list: true
+        fields:
+          - { name: author, label: Customer Name, type: string, required: true }
+          - { name: rating, label: Star Rating, type: number, required: true }
+          - { name: date, label: Date, type: string }
+          - { name: text, label: Review Text, type: text, required: true }
+
+  - name: services
+    label: Services Page
+    type: file
+    path: data/services.json
+    fields:
+      - { name: heading, label: Page Heading, type: string }
+      - { name: subtitle, label: Page Subtitle, type: string }
+      - { name: bannerImage, label: Header Banner Image, type: image, options: { media: general } }
+      - name: items
+        label: Services
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Section ID, type: string }
+          - { name: title, label: Service Title, type: string, required: true }
+          - { name: image, label: Service Photo, type: image, options: { media: services }, required: true }
+          - { name: imageAlt, label: Photo Description, type: string }
+          - { name: paragraphs, label: Paragraphs, type: text, list: true }

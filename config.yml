@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Fill Decorating Services — Photo & Content Admin (Sveltia CMS)
+# ---------------------------------------------------------------
+# LOCAL TESTING: Open http://localhost:8080/admin/ in Chrome and click
+# "Work with Local Repository" to test uploading/reordering photos right away.
+#
+# LIVE HOSTING (Netlify + GitHub):
+# Replace YOUR-GITHUB-USERNAME/fill-decorating-services below with your GitHub repo name.
+# Full step-by-step instructions are in HOSTING-AND-ADMIN-GUIDE.md.
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/fill-decorating-services
+  branch: main
+
+site_url: https://filldecorating.co.uk
+display_url: https://filldecorating.co.uk
+logo:
+  src: /images/logo.svg
+
+media_folder: "images/projects"
+public_folder: "/images/projects"
+
+collections:
+  - name: "content"
+    label: "Website Photos & Content"
+    files:
+      - name: "projects"
+        label: "Projects Photo Gallery"
+        file: "data/projects.json"
+        fields:
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Page Subtitle", name: "subtitle", widget: "string" }
+          - { label: "Header Banner Image", name: "bannerImage", widget: "image", media_folder: "/images", public_folder: "/images" }
+          - label: "Project Photos (drag to reorder)"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.category}}"
+            fields:
+              - { label: "Project Title", name: "title", widget: "string" }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options:
+                  - "Interior Painting"
+                  - "Paint Spraying"
+                  - "Woodwork & Stairs"
+                  - "Wallpapering"
+                  - "Before & After"
+                default: "Interior Painting"
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Feature on Homepage (up to 4 shown)", name: "featured", widget: "boolean", default: false, required: false }
+              - { label: "Short Description (also helps Google SEO)", name: "description", widget: "text", required: false }
+
+      - name: "reviews"
+        label: "Google Reviews"
+        file: "data/reviews.json"
+        fields:
+          - { label: "Average Rating (e.g. 5.0)", name: "rating", widget: "string" }
+          - { label: "Total Google Reviews Count", name: "totalCount", widget: "number", value_type: "int" }
+          - { label: "Google Business Profile Link", name: "googleReviewsUrl", widget: "string" }
+          - label: "Customer Reviews"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.author}} ({{fields.rating}}★)"
+            fields:
+              - { label: "Customer Name", name: "author", widget: "string" }
+              - { label: "Star Rating (1-5)", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, default: 5 }
+              - { label: "Date (e.g. December 2026)", name: "date", widget: "string" }
+              - { label: "Review Text", name: "text", widget: "text" }
+
+      - name: "services"
+        label: "Services Page"
+        file: "data/services.json"
+        fields:
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Page Subtitle", name: "subtitle", widget: "string" }
+          - { label: "Header Banner Image", name: "bannerImage", widget: "image", media_folder: "/images", public_folder: "/images" }
+          - label: "Services List"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Anchor ID (lowercase-with-hyphens)", name: "id", widget: "string" }
+              - { label: "Service Title", name: "title", widget: "string" }
+              - { label: "Service Photo", name: "image", widget: "image", media_folder: "/images/services", public_folder: "/images/services" }
+              - { label: "Photo Description (Alt Text)", name: "imageAlt", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                field: { label: "Paragraph", name: "text", widget: "text" }
+
+      - name: "site"
+        label: "Home, About & Contact Details"
+        file: "data/site.json"
+        fields:
+          - { label: "Business Name", name: "businessName", widget: "string" }
+          - { label: "Owner Name", name: "ownerName", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Phone Number (Displayed)", name: "phoneDisplay", widget: "string" }
+          - { label: "Phone Link (tel:...)", name: "phoneHref", widget: "string" }
+          - { label: "WhatsApp Link", name: "whatsappUrl", widget: "string" }
+          - { label: "Email Address", name: "email", widget: "string" }
+          - { label: "Instagram Link", name: "instagramUrl", widget: "string" }
+          - { label: "Facebook Link", name: "facebookUrl", widget: "string" }
+          - { label: "Google Maps Link", name: "googleMapsUrl", widget: "string" }
+          - { label: "Service Areas Note", name: "serviceAreas", widget: "text" }
+          - label: "Home Page"
+            name: "home"
+            widget: "object"
+            fields:
+              - { label: "Hero Background Photo", name: "heroImage", widget: "image", media_folder: "/images", public_folder: "/images" }
+              - { label: "Hero Headline Line 1", name: "heroTitleLine1", widget: "string" }
+              - { label: "Hero Headline Line 2", name: "heroTitleLine2", widget: "string" }
+              - { label: "Hero Button Main Text", name: "heroCtaPrimary", widget: "string" }
+              - { label: "Hero Button Subtext", name: "heroCtaSub", widget: "string" }
+              - { label: "Approach Section Heading", name: "approachHeading", widget: "string" }
+              - label: "Approach Cards"
+                name: "approachCards"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Photo", name: "image", widget: "image", media_folder: "/images", public_folder: "/images" }
+                  - { label: "Photo Description", name: "imageAlt", widget: "string" }
+                  - { label: "Button Label", name: "linkText", widget: "string" }
+                  - { label: "Button Link", name: "linkHref", widget: "string" }
+          - label: "About Page"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Banner Photo", name: "bannerImage", widget: "image", media_folder: "/images", public_folder: "/images" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Phil Portrait Photo", name: "portraitImage", widget: "image", media_folder: "/images", public_folder: "/images" }
+              - { label: "Portrait Description", name: "portraitAlt", widget: "string" }
+              - label: "Bio Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                field: { label: "Paragraph", name: "text", widget: "text" }

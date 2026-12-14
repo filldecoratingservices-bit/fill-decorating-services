@@ -1,0 +1,57 @@
+{
+  "businessName": "Fill Decorating Services",
+  "ownerName": "Phil",
+  "tagline": "Decorating services in the Leicestershire area",
+  "phoneDisplay": "07892 829 223",
+  "phoneHref": "tel:07892829223",
+  "whatsappUrl": "https://api.whatsapp.com/send?phone=447892829223",
+  "email": "filldecoratingservices@gmail.com",
+  "instagramUrl": "https://www.instagram.com/filldecoratingservices/",
+  "facebookUrl": "https://www.facebook.com/profile.php?id=61585023897608",
+  "googleMapsUrl": "https://maps.app.goo.gl/2YATxN795cZgjXQq9",
+  "serviceAreas": "Covering Leicester, Oadby, Wigston, Blaby, Syston, Loughborough, Market Harborough, Hinckley, and surrounding Leicestershire villages.",
+  "home": {
+    "heroImage": "/images/hero-home.jpg",
+    "heroTitleLine1": "Expert painting and decorating",
+    "heroTitleLine2": "High quality finish",
+    "heroCtaPrimary": "Contact Phil Now",
+    "heroCtaSub": "Get Your Project Started",
+    "approachHeading": "My Approach",
+    "approachCards": [
+      {
+        "title": "Expert Decorating",
+        "description": "The skills and expertise to understand your vision and make it a reality",
+        "image": "/images/approach-expert.jpg",
+        "imageAlt": "Deep slate-blue painted living room corner with crisp ceiling line, framed art, and yellow accent chair",
+        "linkText": "Explore Services",
+        "linkHref": "/services.html#achieving-your-vision"
+      },
+      {
+        "title": "Premium Finish",
+        "description": "Attention to detail, high quality materials and modern specialist equipment combine to achieve a premium finish",
+        "image": "/images/approach-finish.jpg",
+        "imageAlt": "Upper landing with three charcoal-painted six-panel doors and matching banister spindles",
+        "linkText": "Explore Craftsmanship",
+        "linkHref": "/services.html#high-quality-materials"
+      },
+      {
+        "title": "Clear Communication",
+        "description": "Clear, timely and honest communication about your project to ensure a reliable and stress-free service",
+        "image": "/images/approach-communication.jpg",
+        "imageAlt": "Forest green feature wall and warm greige room decorated with crisp white coving and navy velvet armchair",
+        "linkText": "Meet Phil",
+        "linkHref": "/about.html"
+      }
+    ]
+  },
+  "about": {
+    "bannerImage": "/images/banner-about.jpg",
+    "heading": "About Phil",
+    "portraitImage": "/images/phil-portrait.jpg",
+    "portraitAlt": "Phil from Fill Decorating Services smiling in white decorator overalls",
+    "paragraphs": [
+      "I came into this industry after plenty of frustrating experiences with tradespeople who were unreliable, uncommunicative and uncommitted. If this sounds like a familiar experience and you're looking for a decorator with a different approach, then get in touch!",
+      "I'm focused on understanding your needs and delivering a top quality finish. I care about achieving your vision for your home and providing a tidy, professional and stress-free service."
+    ]
+  }
+}
