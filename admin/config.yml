@@ -12,7 +12,7 @@
 backend:
   name: github
   repo: filldecoratingservices-bit/fill-decorating-services
-  branch: main
+  branch: Live
 
 site_url: https://filldecorating.co.uk
 display_url: https://filldecorating.co.uk
