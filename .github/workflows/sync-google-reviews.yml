@@ -1,0 +1,41 @@
+name: Sync Google Reviews
+
+on:
+  # Runs once daily at 07:15 UTC (~30 calls/month — well within Google's 1,000 free calls/month)
+  schedule:
+    - cron: '15 7 * * *'
+  # Lets you trigger a manual sync anytime from the GitHub Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and merge Google reviews
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GOOGLE_PLACE_ID: ChIJ8xgZ3gBhd0gRHOJH79js7NI
+        run: python scripts/sync_reviews.py
+
+      - name: Commit updated reviews if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/reviews.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git add data/reviews.json
+          git commit -m "Auto-sync Google reviews"
+          git push
