@@ -144,24 +144,21 @@
             </div>
           </aside>
 
-          <!-- Contact Form (Netlify Forms ready out of the box) -->
+          <!-- Contact Form (Web3Forms) -->
           <div class="contact-form-card">
             <h2 class="contact-card-title">Contact Form</h2>
             <p class="contact-card-sub">Tell Phil a little about your rooms and rough timescale — I'll get back to you promptly.</p>
 
             <form
               id="contactForm"
-              name="contact"
+              action="https://api.web3forms.com/submit"
               method="POST"
-              action="/thanks.html"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
               novalidate
             >
-              <input type="hidden" name="form-name" value="contact" />
-              <p class="sr-only" aria-hidden="true">
-                <label>Leave this field blank: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
-              </p>
+              <input type="hidden" name="access_key" value="851ce451-76ed-4c3e-8666-b0c66066feea" />
+              <input type="hidden" name="subject" value="New Website Enquiry — Fill Decorating Services" />
+              <input type="hidden" name="from_name" value="Fill Decorating Services Website" />
+              <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
               <div class="form-group">
                 <label for="name">Name <span aria-hidden="true">*</span></label>
@@ -183,7 +180,7 @@
                 <textarea id="message" name="message" required placeholder="Tell Phil about the room(s), area of Leicestershire, and what you have in mind..."></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+              <button type="submit" id="formSubmitBtn" class="btn btn-primary form-submit">Send Message</button>
               <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
             </form>
           </div>
