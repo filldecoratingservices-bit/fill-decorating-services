@@ -460,37 +460,88 @@
     renderGrid();
   }
 
-  /* 7. Contact Form Validation & Local Preview Handling
+  /* 7. Contact Form Validation & Web3Forms Submission
      ====================================================================== */
   function initContactForm() {
     const form = document.getElementById('contactForm');
     const status = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('formSubmitBtn') || (form && form.querySelector('button[type="submit"]'));
     if (!form || !status) return;
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
       const name = form.querySelector('#name').value.trim();
       const email = form.querySelector('#email').value.trim();
+      const phone = form.querySelector('#phone').value.trim();
       const message = form.querySelector('#message').value.trim();
 
       if (!name || !email || !message) {
-        e.preventDefault();
         status.textContent = 'Please fill in your name, email address, and a brief message.';
         status.className = 'form-status is-visible is-error';
         return;
       }
 
-      // On localhost preview, show friendly demo confirmation instead of a static-server 405
-      const isLocal =
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1' ||
-        window.location.protocol === 'file:';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = 'Please enter a valid email address so Phil can reply to you.';
+        status.className = 'form-status is-visible is-error';
+        return;
+      }
 
-      if (isLocal) {
-        e.preventDefault();
+      const botcheck = form.querySelector('input[name="botcheck"]');
+      if (botcheck && botcheck.checked) {
+        return;
+      }
+
+      const originalLabel = submitBtn ? submitBtn.textContent : 'Send Message';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      status.textContent = '';
+      status.className = 'form-status';
+
+      const payload = {
+        access_key: form.querySelector('input[name="access_key"]').value,
+        subject: form.querySelector('input[name="subject"]').value,
+        from_name: form.querySelector('input[name="from_name"]').value,
+        replyto: email,
+        name,
+        email,
+        phone: phone || 'Not provided',
+        message,
+      };
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.success) {
+          form.reset();
+          window.location.href = '/thanks.html';
+          return;
+        }
+
         status.textContent =
-          'Local preview check passed! Once hosted on Netlify, submitting this form will automatically email enquiries to filldecoratingservices@gmail.com and open the Thank You page.';
-        status.className = 'form-status is-visible is-success';
-        form.reset();
+          data.message ||
+          'Something went wrong sending your message. Please call 07892 829 223 or email filldecoratingservices@gmail.com.';
+        status.className = 'form-status is-visible is-error';
+      } catch (_) {
+        status.textContent =
+          'Network error — please try again, or reach Phil directly on 07892 829 223 or filldecoratingservices@gmail.com.';
+        status.className = 'form-status is-visible is-error';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
       }
     });
   }
