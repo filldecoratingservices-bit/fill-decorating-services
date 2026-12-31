@@ -248,9 +248,8 @@
       recentGrid.innerHTML = featured
         .map(
           (item) => `
-          <a class="recent-card" href="/projects.html">
+          <a class="recent-card" href="/projects.html" aria-label="View project: ${escapeHtml(item.title)}">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.description || item.title)}" loading="lazy" />
-            <span class="recent-card-caption">${escapeHtml(item.title)}</span>
           </a>
         `
         )
@@ -373,9 +372,6 @@
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.description || item.title)}" loading="lazy" />
               ${item.category ? `<span class="gallery-badge">${escapeHtml(item.category)}</span>` : ''}
             </div>
-            <div class="gallery-meta">
-              <h3>${escapeHtml(item.title)}</h3>
-            </div>
           </button>
         `
         )
@@ -402,8 +398,8 @@
       const item = visibleItems[currentIdx];
       lbImg.src = item.image;
       lbImg.alt = item.description || item.title;
-      lbTitle.textContent = item.title || '';
-      lbDesc.textContent = item.description || '';
+      if (lbTitle) lbTitle.textContent = '';
+      if (lbDesc) lbDesc.textContent = '';
       lbCounter.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(visibleItems.length).padStart(2, '0')}`;
     }
 
