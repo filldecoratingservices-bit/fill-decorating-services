@@ -1,6 +1,3 @@
-
-sync_reviews.py
-100%
 #!/usr/bin/env python3
 """
 Syncs Google Business Profile reviews into data/reviews.json using the
@@ -183,4 +180,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-Displaying sync_reviews.py.
